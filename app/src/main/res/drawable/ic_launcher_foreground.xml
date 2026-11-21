@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primer plano del icono: moneda dorada con flechas de intercambio BOB/USD -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Moneda -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M54,30 A24,24 0 1,1 53.99,30 Z" />
+    <!-- Anillo interior de la moneda -->
+    <path
+        android:strokeColor="#D97706"
+        android:strokeWidth="2"
+        android:pathData="M54,35 A19,19 0 1,1 53.99,35 Z" />
+    <!-- Flechas de intercambio (swap) -->
+    <path
+        android:fillColor="#064E3B"
+        android:pathData="M40,43 L60,43 L60,40 L68,45 L60,50 L60,47 L40,47 Z M68,61 L48,61 L48,58 L40,63 L48,68 L48,65 L68,65 Z" />
+</vector>

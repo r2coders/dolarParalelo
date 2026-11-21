@@ -27,7 +27,7 @@ Build: Gradle 9.5 (wrapper) · AGP 9.3.3 · Kotlin 2.2.10 (incluido en AGP) · *
 ```
 ┌───────────────────────────────────────────────────────────────┐
 │  UI (Compose)                                                 │
-│  ExchangeScreen · PriceCalculatorScreen · AppNavigation       │
+│  ExchangeScreen · PriceCalculatorScreen · LegalScreen · AppNav │
 │  components: AdBanner · RateCard · NumberInputField           │
 │  theme: Color · Theme · Type                                   │
 ├──────────────────────── ▲ collectAsState() ───────────────────┤
@@ -199,7 +199,7 @@ Los valores por defecto alimentan la calculadora en el primer arranque (espejo d
 
 Mapeo con `@SerializedName` → `ExchangeRateResponse`. La URL es un *placeholder* configurable con fallback automático ([cómo cambiarla](guia-configuracion.md#endpoint-de-la-api)).
 
-**Navegación** (`AppNavigation.kt`): `exchange` (inicio) ⇄ `price_calculator`.
+**Navegación** (`AppNavigation.kt`): `exchange` (inicio) ⇄ `price_calculator`; `exchange` → `legal` (Términos y Condiciones, enlace al pie de la pantalla principal).
 
 ---
 

@@ -9,17 +9,19 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.indieapps.boliviadolar.calculadora.ui.screens.ExchangeScreen
+import com.indieapps.boliviadolar.calculadora.ui.screens.LegalScreen
 import com.indieapps.boliviadolar.calculadora.ui.screens.PriceCalculatorScreen
 
 /** Rutas de navegación de la aplicación. */
 object Routes {
     const val EXCHANGE = "exchange"
     const val PRICE_CALCULATOR = "price_calculator"
+    const val LEGAL = "legal"
 }
 
 /**
  * Grafo de navegación principal:
- * ExchangeScreen (inicio) -> PriceCalculatorScreen.
+ * ExchangeScreen (inicio) -> PriceCalculatorScreen / LegalScreen.
  */
 @Composable
 fun AppNavigation(
@@ -39,10 +41,20 @@ fun AppNavigation(
                         launchSingleTop = true
                     }
                 },
+                onNavigateToLegal = {
+                    navController.navigate(Routes.LEGAL) {
+                        launchSingleTop = true
+                    }
+                },
             )
         }
         composable(Routes.PRICE_CALCULATOR) {
             PriceCalculatorScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(Routes.LEGAL) {
+            LegalScreen(
                 onBack = { navController.popBackStack() },
             )
         }

@@ -124,6 +124,7 @@ private fun String?.toDisplayTimestamp(): String {
 @Composable
 fun ExchangeScreen(
     onNavigateToCalculator: () -> Unit,
+    onNavigateToLegal: () -> Unit,
     viewModel: ExchangeViewModel = viewModel(factory = ExchangeViewModel.Factory),
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -173,7 +174,18 @@ fun ExchangeScreen(
                     onToggleDirection = viewModel::toggleDirection,
                 )
                 ConversionResultSection(state)
-                Spacer(Modifier.height(80.dp)) // despeja el FAB
+                // Acceso discreto a los términos legales (pie de pantalla).
+                TextButton(
+                    onClick = onNavigateToLegal,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                ) {
+                    Text(
+                        text = "Términos y Condiciones · Privacidad",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.height(72.dp)) // despeja el FAB
             }
         }
     }

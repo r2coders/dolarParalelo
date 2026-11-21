@@ -38,7 +38,8 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 - **Datos reales y vivos**: escanea el **BCB** (bcb.gob.bo) para el dólar oficial dinámico con su fecha de vigencia, y el **P2P de Binance** (USDT/BOB) para la tasa paralela real; se actualiza al abrir, con pull-to-refresh, con el botón **"Actualizar dólar oficial (BCB)"** y en segundo plano cada 12 h (WorkManager).
 - **ExchangeScreen** (pantalla principal): tarjetas con tasa paralela promedio ponderada, tasa oficial BCB (con fecha de vigencia) y brecha porcentual; conversor rápido BOB ⇄ USD con resultados comparados a tasa oficial vs paralela; *pull-to-refresh*; FAB hacia la calculadora.
-- **PriceCalculatorScreen**: costo en USD, tasa personalizada o paralela actual, comisión P2P (%), margen deseado (%) → precio de venta sugerido en BOB, utilidad neta y punto de equilibrio; comparte el desglose por WhatsApp.
+- **PriceCalculatorScreen**: costo en USD, tasa personalizada o paralela actual, comisión P2P (%), margen deseado (%) → precio de venta sugerido en la moneda local, utilidad neta y punto de equilibrio; comparte el desglose por WhatsApp.
+- **LegalScreen**: Términos y Condiciones, privacidad (la app no recopila datos) y exención de responsabilidad; accesible desde el pie de la pantalla principal.
 - **Multi-moneda (internacional)**: Bolivia (Bs), Perú (S/), Argentina, Colombia, México y Brasil — la moneda se elige en la app y se recuerda entre sesiones.
 
 ## 📱 Ficha técnica
@@ -65,7 +66,7 @@ DolarParalelo/
 │   ├── data/                            # Modelos, DataStore, Retrofit, repositorio
 │   ├── ui/theme/                        # Color · Theme · Type (Material 3)
 │   ├── ui/components/                   # RateCard · NumberInputField
-│   ├── ui/screens/                      # ExchangeScreen · PriceCalculatorScreen
+│   ├── ui/screens/                      # ExchangeScreen · PriceCalculatorScreen · LegalScreen
 │   ├── ui/navigation/                   # AppNavigation (NavHost)
 │   └── viewmodel/                       # ExchangeViewModel · PriceCalculatorViewModel
 ├── docs/                                # Esta documentación (Docsify)

@@ -1,6 +1,14 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+// Credenciales de firma en keystore.properties (fuera del repositorio git).
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -21,10 +29,10 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = rootProject.file("keystore/dolarparalelo-release.keystore")
-            storePassword = "DolarParaleloBO2026"
-            keyAlias = "dolarparalelo"
-            keyPassword = "DolarParaleloBO2026"
+            storeFile = rootProject.file(keystoreProperties.getProperty("storeFile") ?: "keystore/dolarparalelo-release.keystore")
+            storePassword = keystoreProperties.getProperty("storePassword")
+            keyAlias = keystoreProperties.getProperty("keyAlias")
+            keyPassword = keystoreProperties.getProperty("keyPassword")
         }
     }
 

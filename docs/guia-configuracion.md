@@ -47,48 +47,54 @@ Si una fuente cambia su formato, solo hay que ajustar su parser (están aislados
 
 ---
 
-## 3. Firma del release
+## 3. Firma del release y AAB (Play Store)
 
-El proyecto **ya genera el release firmado e instalable**: `./gradlew :app:assembleRelease` produce `app/build/outputs/apk/release/app-release.apk`, firmado con el keystore incluido para desarrollo local.
+El proyecto genera el release firmado de dos formas:
 
-### 3.1 Keystore actual (creado en este proyecto)
+| Comando | Artefacto | Uso |
+|---------|-----------|-----|
+| `./gradlew :app:assembleRelease` | `app/build/outputs/apk/release/app-release.apk` | Instalación directa / distribución manual |
+| `./gradlew :app:bundleRelease` | `app/build/outputs/bundle/release/app-release.aab` | **Publicación en Google Play** (formato obligatorio) |
+
+### 3.1 Keystore actual (ya creado en este proyecto)
 
 | Dato | Valor |
 |------|-------|
 | Ruta | `keystore/dolarparalelo-release.keystore` |
 | Alias | `dolarparalelo` |
 | Store/Key password | `DolarParaleloBO2026` |
-| Validez | 9 125 días (~25 años) |
+| Validez | 25 años (hasta nov-2051) |
 | CN | `CN=Dolar Paralelo Bolivia, O=IndieApps, L=La Paz, C=BO` |
+| SHA-256 del certificado | `60:9B:FE:54:E8:9C:61:6F:FE:7D:C9:6E:2C:EB:AF:4C:F5:8D:5F:B5:AF:9C:7B:EE:21:31:C1:D1:54:C7:D4:8E` |
 
-La configuración vive en `app/build.gradle.kts` → `signingConfigs.release`.
+### 3.2 Credenciales fuera del repo (keystore.properties)
 
-### 3.2 Keystore propio para producción
+Las contraseñas **no van en `build.gradle.kts`**: viven en `keystore.properties` (raíz del proyecto), que junto con la carpeta `keystore/` están en `.gitignore`. El `signingConfigs` lee de ahí:
+
+```properties
+storeFile=keystore/dolarparalelo-release.keystore
+storePassword=•••
+keyAlias=dolarparalelo
+keyPassword=•••
+```
+
+> 🔐 **Respalda fuera de tu máquina** el archivo `.keystore` y `keystore.properties`. Si pierdes la clave y no estás en Play App Signing, no podrás volver a actualizar la app en Play Store.
+
+### 3.3 Generar un keystore nuevo (para otra app)
 
 ```bash
 keytool -genkeypair -v -keystore keystore/mi-release.keystore -alias mialias \
   -keyalg RSA -keysize 2048 -validity 9125
 ```
 
-Después actualiza `storeFile`, `keyAlias` y contraseñas en el `signingConfigs` (mejor aún: muévelas a `gradle.properties` local, fuera del repo):
+`keytool` viene con el JDK. Pide nombre/ciudad/país (no necesitan ser reales, se ven solo en el certificado) y las dos contraseñas (pueden ser la misma). Después crea su `keystore.properties` y a firmar.
 
-```kotlin
-signingConfigs {
-    create("release") {
-        storeFile = rootProject.file(providers.gradleProperty("STORE_FILE").get())
-        storePassword = providers.gradleProperty("STORE_PASSWORD").get()
-        keyAlias = providers.gradleProperty("KEY_ALIAS").get()
-        keyPassword = providers.gradleProperty("KEY_PASSWORD").get()
-    }
-}
-```
+### 3.4 Subir el AAB a Play Store
 
-```bash
-./gradlew :app:assembleRelease
-adb install -r app/build/outputs/apk/release/app-release.apk
-```
-
-> 🔐 Nunca subas el keystore de producción ni las contraseñas al repositorio público. Para Play Store usa preferentemente **Android App Bundle** (`./gradlew :app:bundleRelease`) y *Play App Signing*. Si pierdes el keystore, no podrás actualizar la app (por eso Play App Signing es lo recomendado).
+1. `./gradlew :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab` (~9,5 MB).
+2. En Play Console: **Crear app** → Producción → Crear versión nueva → subir el `.aab`.
+3. La primera vez Play propone **Play App Signing**: Google guarda la clave final de firma y tu keystore queda como *clave de carga* (si la pierdes, puedes pedir una nueva). Recomendado aceptar.
+4. La firma se puede verificar con `jarsigner -verify app-release.aab`.
 
 ---
 

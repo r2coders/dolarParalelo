@@ -17,4 +17,4 @@ local.properties
 # Firma del release: NUNCA versionar (respaldar fuera del repo)
 /keystore.properties
 /keystore/
-docs/
+docsPrivado/

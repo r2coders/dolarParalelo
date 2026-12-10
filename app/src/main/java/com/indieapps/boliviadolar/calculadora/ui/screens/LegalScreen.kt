@@ -25,7 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 /** Fecha de la versión vigente de los términos. */
-private const val LAST_UPDATED = "20 de noviembre de 2026"
+private const val LAST_UPDATED = "9 de diciembre de 2026"
 
 /**
  * Pantalla legal: Términos y Condiciones de uso, aviso de privacidad
@@ -82,7 +82,7 @@ fun LegalScreen(onBack: () -> Unit) {
             )
             LegalSection(
                 title = "2. Descripción del servicio",
-                body = "La Aplicación muestra tasas de cambio de referencia (dólar oficial y dólar paralelo) obtenidas de fuentes públicas — Banco Central de Bolivia (bcb.gob.bo), mercado P2P de Binance y open.er-api.com —, junto con un conversor de divisas y una calculadora de precios de reposición. Toda la información tiene carácter exclusivamente informativo.",
+                body = "La Aplicación es una herramienta informativa independiente, desarrollada por terceros. NO representa a ninguna entidad pública ni gubernamental, y NO está afiliada, patrocinada, autorizada ni respaldada por el Banco Central de Bolivia ni por organismo estatal alguno. Muestra tasas de cambio de referencia (dólar oficial y dólar paralelo) obtenidas de fuentes públicas — Banco Central de Bolivia (https://www.bcb.gob.bo/), mercado P2P de Binance (https://p2p.binance.com/) y ExchangeRate-API (https://www.exchangerate-api.com/) —, junto con un conversor de divisas y una calculadora de precios de reposición. Toda la información tiene carácter exclusivamente informativo y no es información oficial.",
             )
             LegalSection(
                 title = "3. Sin asesoría financiera",
@@ -101,8 +101,8 @@ fun LegalScreen(onBack: () -> Unit) {
                 body = "La Aplicación no crea cuentas de usuario, no recopila, almacena, transmite ni comparte datos personales, y no incluye publicidad ni herramientas de análisis. Sus preferencias (país/moneda, comisión y margen) y la última cotización consultada se guardan únicamente en su dispositivo y se eliminan al desinstalar la Aplicación. El único permiso solicitado es el acceso a Internet, imprescindible para consultar las tasas en las fuentes públicas. El desarrollador no ve, recibe ni almacena ninguna información suya.",
             )
             LegalSection(
-                title = "7. Fuentes de terceros",
-                body = "Las tasas provienen de servicios de terceros (Banco Central de Bolivia, Binance y open.er-api.com). Sus propios términos de uso y su disponibilidad aplican, y el desarrollador no está afiliado, patrocinado ni respaldado por dichas entidades. La disponibilidad y exactitud de esos servicios no está garantizada.",
+                title = "7. Fuentes de la información y falta de representación oficial",
+                body = "Las tasas provienen de fuentes públicas y verificables: Banco Central de Bolivia (https://www.bcb.gob.bo/), Binance (https://p2p.binance.com/) y ExchangeRate-API (https://www.exchangerate-api.com/). La Aplicación NO representa a ninguna entidad pública ni gubernamental y no es una aplicación oficial del Banco Central de Bolivia. Sus propios términos de uso y su disponibilidad aplican, y el desarrollador no está afiliado, patrocinado ni respaldado por dichas entidades. La disponibilidad y exactitud de esos servicios no está garantizada.",
             )
             LegalSection(
                 title = "8. Propiedad intelectual",

@@ -18,11 +18,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.indieapps.boliviadolar.calculadora"
+        applicationId = "com.r2.boliviadolar"
         minSdk = 24 // Android 7.0+: cobertura máxima de dispositivos
         targetSdk = 36 // Android 16 (requisito vigente de Play Store)
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
